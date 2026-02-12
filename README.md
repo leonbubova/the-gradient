@@ -1,6 +1,8 @@
 # The Gradient
 
-Landing page for **The Gradient**, a Cologne-based community around AI in marketing, sales, and creative work.
+Landing page for **The Gradient** — a WhatsApp channel and growing network for creatives in Cologne (Köln) who use AI tools in their daily work.
+
+The Gradient shares curated tool finds, workflows, and ideas for people who treat AI as material, not a trend — designers, marketers, builders, and anyone making things with tools like Claude, Midjourney, Cursor, Runway, and more. The long-term goal is real-life meetups and a local network, but it starts with good content on a channel.
 
 ## Tech Stack
 
