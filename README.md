@@ -6,7 +6,7 @@ Landing page for **The Gradient**, a Cologne-based community around AI in market
 
 - **Server:** Zero-dependency Node.js (v22) HTTP server using only `node:http`, `node:fs`, and `node:path`. No framework — just `server.js`.
 - **Frontend:** Static HTML + CSS, no build step. Served from the `public/` directory.
-- **Hosting:** [Fly.io](https://fly.io) — Frankfurt region (`fra`), Docker-based deploy, auto-stop/start machines.
+- **Hosting:** [Fly.io](https://fly.io) — Frankfurt region (`fra`), Docker-based deploy, auto-suspend/start machines for fast resume.
 
 ## Project Structure
 
@@ -18,7 +18,7 @@ public/
   impressum.html       — Legal: Impressum (noindex)
   datenschutz.html     — Legal: Datenschutzerklärung (noindex)
 Dockerfile             — Alpine-based, non-root user, built-in healthcheck
-fly.toml               — Fly.io config (shared CPU, 256MB, auto-scaling)
+fly.toml               — Fly.io config (shared CPU, 256MB, auto-suspend/start)
 ```
 
 ## Server Details
