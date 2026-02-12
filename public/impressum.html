@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impressum — The Gradient</title>
+    <meta name="robots" content="noindex">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --warm-white: #FDF8F4;
+            --text-dark: #1A1A1A;
+            --text-mid: #4A4A4A;
+            --text-light: #7A7A7A;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { font-size: 16px; }
+        body {
+            font-family: 'Source Sans 3', -apple-system, sans-serif;
+            color: var(--text-dark);
+            background: var(--warm-white);
+            -webkit-font-smoothing: antialiased;
+        }
+        .page {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 4rem 2rem 6rem;
+        }
+        .back {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            padding-bottom: 2px;
+            transition: all 0.3s ease;
+        }
+        .back:hover { color: var(--text-dark); border-bottom-color: var(--text-dark); }
+        h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin: 2rem 0 2.5rem;
+            letter-spacing: -0.02em;
+        }
+        h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.3rem;
+            font-weight: 400;
+            font-style: italic;
+            margin: 2.5rem 0 0.8rem;
+            color: var(--text-dark);
+        }
+        p, address {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-mid);
+            font-style: normal;
+        }
+        a { color: var(--text-dark); }
+        .placeholder {
+            background: #FFF0D4;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <a href="/" class="back">&larr; Zurück</a>
+        <h1>Impressum</h1>
+
+        <h2>Angaben gemäß § 5 DDG</h2>
+        <address>
+            <span class="placeholder">DEIN_VORNAME DEIN_NACHNAME</span><br>
+            <span class="placeholder">DEINE_STRASSE HAUSNUMMER</span><br>
+            <span class="placeholder">DEINE_PLZ DEINE_STADT</span>
+        </address>
+
+        <h2>Kontakt</h2>
+        <p>
+            E-Mail: <span class="placeholder">DEINE_EMAIL</span>
+        </p>
+
+        <h2>Redaktionell verantwortlich</h2>
+        <p>
+            <span class="placeholder">DEIN_VORNAME DEIN_NACHNAME</span><br>
+            <span class="placeholder">DEINE_STRASSE HAUSNUMMER</span><br>
+            <span class="placeholder">DEINE_PLZ DEINE_STADT</span>
+        </p>
+
+        <h2>EU-Streitschlichtung</h2>
+        <p>
+            Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:
+            <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener">ec.europa.eu/consumers/odr</a>.
+            Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+        </p>
+    </div>
+</body>
+</html>

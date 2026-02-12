@@ -1,0 +1,725 @@
+/* ============================================
+   CUSTOM PROPERTIES
+   ============================================ */
+:root {
+    /* Palette */
+    --peach: #FADADD;
+    --lavender: #E6D6F2;
+    --sage: #D4E4D2;
+    --butter: #FFF0D4;
+    --coral: #F5B7A8;
+    --sky: #D0E4F5;
+    --warm-white: #FDF8F4;
+
+    /* Text colors */
+    --text-dark: #1A1A1A;
+    --text-mid: #4A4A4A;
+    --text-light: #7A7A7A;
+
+    /* Font families */
+    --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: 'Lora', Georgia, serif;
+
+    /* Type scale — fluid (rem + vw for smooth scaling) */
+    --text-xs: 0.75rem;
+    --text-sm: 0.85rem;
+    --text-base: 1rem;
+    --text-md: clamp(1.05rem, 0.95rem + 0.5vw, 1.2rem);
+    --text-lg: clamp(1.05rem, 0.85rem + 1vw, 1.4rem);
+    --text-xl: clamp(2.2rem, 1.2rem + 3.5vw, 3.5rem);
+    --text-hero: clamp(3rem, 1rem + 10vw, 10rem);
+
+    /* Section spacing */
+    --section-y: clamp(3.5rem, 8vw, 6rem);
+    --section-x: clamp(1.25rem, 4vw, 2rem);
+
+    /* Misc */
+    --radius-pill: 100px;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================
+   RESET
+   ============================================ */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ============================================
+   BASE
+   ============================================ */
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    color: var(--text-dark);
+    background: var(--warm-white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Noise texture overlay */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+/* ============================================
+   TYPOGRAPHY — hierarchical defaults
+   ============================================
+   Sans (Outfit) is the base. Serif (Lora) is for
+   headings, accents, and editorial elements.
+   Sizes cascade: set once here, override only
+   where a component needs something specific.
+   ============================================ */
+h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+}
+
+h2 {
+    font-size: var(--text-xl);
+    margin-bottom: 2rem;
+}
+
+h3 {
+    font-size: 1.4rem;
+    font-weight: 400;
+}
+
+em {
+    font-style: italic;
+}
+
+/* ============================================
+   LAYOUT
+   ============================================ */
+section {
+    padding: var(--section-y) var(--section-x);
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   SECTION CHROME — shared numbering & titles
+   ============================================ */
+.section-number {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-base);
+    color: var(--coral);
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.section-title em {
+    font-style: italic;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.1rem 2.8rem;
+    background: var(--text-dark);
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border-radius: var(--radius-pill);
+    border: none;
+    cursor: pointer;
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.btn-primary svg {
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.btn-large {
+    padding: clamp(1rem, 2vw, 1.2rem) clamp(2rem, 4vw, 3rem);
+    font-size: clamp(1rem, 2vw, 1.1rem);
+}
+
+.btn-secondary {
+    font-family: inherit;
+    font-size: var(--text-sm);
+    color: var(--text-light);
+    text-decoration: none;
+    cursor: pointer;
+    background: none;
+    border: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    padding-bottom: 2px;
+    transition: color 0.3s ease, border-color 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-secondary:hover {
+    color: var(--text-dark);
+    border-bottom-color: var(--text-dark);
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    background:
+        radial-gradient(ellipse at 20% 50%, var(--peach) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, var(--lavender) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, var(--butter) 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 70%, var(--sage) 0%, transparent 40%),
+        var(--warm-white);
+    animation: gradientShift 20s ease-in-out infinite alternate;
+}
+
+.hero-label {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.2s forwards;
+}
+
+.hero-title {
+    font-size: var(--text-hero);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.15em;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.4s forwards;
+}
+
+.hero-title em {
+    background: linear-gradient(135deg, #D4709E, #A06ED0, #6EA0D0, #6ED0A0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
+    color: var(--text-dark);
+    font-weight: 400;
+    max-width: 520px;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    margin-bottom: clamp(1.5rem, 4vw, 3rem);
+    padding: 0 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.6s forwards;
+}
+
+.hero-ctas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.8s forwards;
+}
+
+.scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    animation: fadeUp 1s ease 1.2s forwards;
+}
+
+.scroll-hint span {
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--text-light), transparent);
+    margin: 0 auto;
+    animation: scrollPulse 2s ease-in-out infinite;
+}
+
+/* ============================================
+   ABOUT
+   ============================================ */
+.about {
+    background:
+        radial-gradient(ellipse at 80% 50%, var(--sage) 0%, transparent 50%),
+        radial-gradient(ellipse at 20% 80%, var(--sky) 0%, transparent 40%),
+        var(--warm-white);
+}
+
+.about-text {
+    font-size: var(--text-md);
+    line-height: 1.7;
+    color: var(--text-mid);
+    max-width: 640px;
+}
+
+.about-text strong {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+/* ============================================
+   ROADMAP
+   ============================================ */
+.roadmap {
+    background:
+        radial-gradient(ellipse at 30% 30%, var(--butter) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 70%, var(--peach) 0%, transparent 45%),
+        var(--warm-white);
+}
+
+.roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.roadmap-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.5rem;
+}
+
+.roadmap-item p {
+    font-size: var(--text-md);
+    line-height: 1.6;
+    color: var(--text-mid);
+}
+
+.roadmap-badge {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-pill);
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.badge-now  { background: var(--sage);     color: #3a6b35; }
+.badge-soon { background: var(--butter);   color: #8a7030; }
+.badge-next { background: var(--lavender); color: #6b4f8a; }
+
+/* ============================================
+   TOOLS
+   ============================================ */
+.tools {
+    background:
+        radial-gradient(ellipse at 50% 50%, var(--lavender) 0%, transparent 50%),
+        var(--warm-white);
+    text-align: center;
+}
+
+.tools-subtitle {
+    font-size: var(--text-md);
+    color: var(--text-light);
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+    max-width: 500px;
+    margin-inline: auto;
+    line-height: 1.6;
+}
+
+.tool-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.tool-tag {
+    padding: 0.5rem 1.2rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.tool-tag:hover {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   JOIN CTA
+   ============================================ */
+.join-cta {
+    background:
+        radial-gradient(ellipse at 20% 40%, var(--peach) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 60%, var(--sage) 0%, transparent 45%),
+        var(--warm-white);
+    text-align: center;
+}
+
+.join-cta .about-text {
+    text-align: center;
+    margin: 0 auto 2.5rem;
+    max-width: 520px;
+}
+
+.join-note {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-top: 1.2rem;
+}
+
+/* Email signup — secondary CTA */
+.join-divider {
+    width: 40px;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.1);
+    margin: 2.5rem auto 1.5rem;
+}
+
+.join-email-label {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--text-light);
+    margin-bottom: 0.8rem;
+}
+
+.join-email-form {
+    display: flex;
+    gap: 0.5rem;
+    max-width: 380px;
+    margin: 0 auto;
+}
+
+.join-email-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.75rem 1.2rem;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: var(--radius-pill);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    outline: none;
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.join-email-form input:focus {
+    border-color: rgba(0, 0, 0, 0.2);
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.join-email-form input::placeholder {
+    color: var(--text-light);
+}
+
+.join-email-form button {
+    padding: 0.75rem 1.4rem;
+    background: transparent;
+    color: var(--text-mid);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: var(--radius-pill);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.join-email-form button:hover {
+    background: var(--text-dark);
+    color: #fff;
+    border-color: var(--text-dark);
+}
+
+.form-success {
+    display: none;
+    margin-top: 0.8rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-sm);
+    color: var(--text-mid);
+}
+
+.form-success.is-visible {
+    display: block;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.footer-brand {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.footer-text {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+.footer-text a {
+    color: var(--text-mid);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.footer-text a:hover {
+    color: var(--text-dark);
+    border-bottom-color: var(--text-dark);
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50%      { opacity: 0.8; transform: scaleY(1.3); }
+}
+
+@keyframes gradientShift {
+    0% {
+        background:
+            radial-gradient(ellipse at 20% 50%, var(--peach) 0%, transparent 50%),
+            radial-gradient(ellipse at 80% 20%, var(--lavender) 0%, transparent 50%),
+            radial-gradient(ellipse at 50% 80%, var(--butter) 0%, transparent 50%),
+            radial-gradient(ellipse at 90% 70%, var(--sage) 0%, transparent 40%),
+            var(--warm-white);
+    }
+    50% {
+        background:
+            radial-gradient(ellipse at 40% 30%, var(--lavender) 0%, transparent 50%),
+            radial-gradient(ellipse at 70% 60%, var(--coral) 0%, transparent 45%),
+            radial-gradient(ellipse at 20% 80%, var(--sky) 0%, transparent 50%),
+            radial-gradient(ellipse at 85% 20%, var(--butter) 0%, transparent 40%),
+            var(--warm-white);
+    }
+    100% {
+        background:
+            radial-gradient(ellipse at 60% 70%, var(--sage) 0%, transparent 50%),
+            radial-gradient(ellipse at 30% 20%, var(--peach) 0%, transparent 50%),
+            radial-gradient(ellipse at 80% 50%, var(--lavender) 0%, transparent 45%),
+            radial-gradient(ellipse at 10% 60%, var(--butter) 0%, transparent 40%),
+            var(--warm-white);
+    }
+}
+
+/* Scroll reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    .hero-label,
+    .hero-title,
+    .hero-subtitle,
+    .hero-ctas,
+    .scroll-hint {
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+/* Tablet and below */
+@media (max-width: 768px) {
+    .roadmap-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .section-title br {
+        display: none;
+    }
+
+    .join-email-form {
+        flex-direction: column;
+    }
+
+    .join-email-form button {
+        padding: 0.85rem 1.4rem;
+    }
+
+    .footer-text {
+        line-height: 2.2;
+    }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+    .hero {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .hero-label {
+        letter-spacing: 0.15em;
+        font-size: 0.7rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+        margin-bottom: 0.25em;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+        padding: 0;
+        margin-bottom: 2rem;
+    }
+
+    .hero-ctas {
+        gap: 0.75rem;
+    }
+
+    .btn-primary {
+        padding: 0.85rem 2rem;
+        font-size: 0.9rem;
+        gap: 0.5rem;
+    }
+
+    .btn-primary svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .btn-large {
+        padding: 0.9rem 2.2rem;
+        font-size: 0.95rem;
+    }
+
+    .section-title {
+        margin-bottom: 1.5rem;
+    }
+
+    .join-cta .about-text {
+        margin-bottom: 2rem;
+    }
+
+    .join-note {
+        font-size: 0.8rem;
+    }
+
+    .join-divider {
+        margin: 2rem auto 1.2rem;
+    }
+
+    .tool-tags {
+        gap: 0.4rem;
+    }
+
+    .tool-tag {
+        padding: 0.45rem 1rem;
+        font-size: 0.8rem;
+    }
+
+    footer {
+        padding: 2.5rem 1.25rem;
+    }
+
+    .footer-text a {
+        display: inline-block;
+        padding: 0.25rem 0;
+    }
+}
