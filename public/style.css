@@ -316,7 +316,7 @@ section {
     position: relative;
     border-radius: 60px;
     padding: 2px;
-    background: linear-gradient(135deg, #d4628b, #9b7dd8, #5bbcb4, #e8a86b);
+    background: linear-gradient(135deg, #e87040, #f0a050, #b868d0, #9b5de5);
     background-size: 300% 300%;
     animation: borderGlow 20s ease-in-out infinite;
     transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease;
@@ -326,8 +326,8 @@ section {
 .btn-primary-wrap:hover {
     transform: translateY(-1px);
     box-shadow:
-        0 6px 20px rgba(212, 98, 139, 0.18),
-        0 2px 8px rgba(155, 125, 216, 0.1);
+        0 6px 20px rgba(232, 112, 64, 0.18),
+        0 2px 8px rgba(155, 93, 229, 0.1);
 }
 
 .btn-primary-wrap .btn-primary {
@@ -372,13 +372,13 @@ section {
     display: inline-block;
     background: linear-gradient(
         135deg,
-        #d4628b 0%,
-        #c474c0 18%,
-        #9b7dd8 35%,
-        #6fa0e2 52%,
-        #5bbcb4 68%,
-        #e8a86b 85%,
-        #d4628b 100%
+        #e87040 0%,
+        #f09848 18%,
+        #e8a060 35%,
+        #c07ab8 52%,
+        #9b5de5 68%,
+        #b868d0 85%,
+        #e87040 100%
     );
     background-size: 300% 300%;
     -webkit-background-clip: text;
@@ -420,7 +420,7 @@ section {
     opacity: 0;
     transition: transform 0.6s var(--ease-out), opacity 0.5s ease;
     font-style: italic;
-    background: linear-gradient(135deg, #d4628b 0%, #9b7dd8 50%, #5bbcb4 100%);
+    background: linear-gradient(135deg, #e87040 0%, #b868d0 50%, #9b5de5 100%);
     background-size: 200% 200%;
     -webkit-background-clip: text;
     background-clip: text;
