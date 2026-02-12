@@ -374,6 +374,43 @@ section {
     animation: fadeUp 1s ease 0.6s forwards;
 }
 
+/* Rolling words animation */
+.rotating-words {
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+    vertical-align: bottom;
+    height: 1.4em;
+}
+
+.rotating-word {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: max-content;
+    transform: translateY(-110%);
+    opacity: 0;
+    transition: transform 0.6s var(--ease-out), opacity 0.5s ease;
+    font-style: italic;
+    background: linear-gradient(135deg, #d4628b 0%, #9b7dd8 50%, #5bbcb4 100%);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: meshGradient 6s ease-in-out infinite;
+}
+
+.rotating-word.is-visible {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.rotating-word.is-exiting {
+    transform: translateY(110%);
+    opacity: 0;
+}
+
 .hero-ctas {
     display: flex;
     flex-direction: column;
@@ -743,6 +780,10 @@ footer {
     .hero-ctas,
     .scroll-hint {
         opacity: 1;
+    }
+
+    .rotating-word {
+        transition: none !important;
     }
 }
 

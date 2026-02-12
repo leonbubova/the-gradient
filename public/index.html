@@ -23,7 +23,7 @@
         </div>
         <p class="hero-label">Köln · Creative AI Community</p>
         <h1 class="hero-title">The <em>Gradient</em></h1>
-        <p class="hero-subtitle">Für alle in Köln, die mit AI nicht nur spielen sondern damit gestalten.</p>
+        <p class="hero-subtitle">Für alle in Köln, die mit AI nicht nur spielen<br>sondern damit <span class="rotating-words"><span class="rotating-word is-visible">gestalten.</span><span class="rotating-word">bauen.</span><span class="rotating-word">erschaffen.</span><span class="rotating-word">entdecken.</span></span></p>
         <div class="hero-ctas">
             <div class="btn-primary-wrap">
                 <a href="https://whatsapp.com/channel/DEIN_CHANNEL_LINK" class="btn-primary" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp-Kanal folgen">
@@ -151,6 +151,31 @@
                 if (entry.isIntersecting) entry.target.classList.add('is-visible');
             }, { threshold: 0.15 }).observe(el);
         });
+
+        // Rolling words animation
+        (function() {
+            const container = document.querySelector('.rotating-words');
+            const words = document.querySelectorAll('.rotating-word');
+            // Size container to widest word so surrounding text doesn't shift
+            let maxW = 0;
+            words.forEach(w => {
+                w.style.position = 'relative';
+                w.style.visibility = 'hidden';
+                maxW = Math.max(maxW, w.offsetWidth);
+                w.style.position = '';
+                w.style.visibility = '';
+            });
+            container.style.width = maxW + 'px';
+            let current = 0;
+            setInterval(() => {
+                const prev = current;
+                current = (current + 1) % words.length;
+                words[prev].classList.remove('is-visible');
+                words[prev].classList.add('is-exiting');
+                setTimeout(() => words[prev].classList.remove('is-exiting'), 600);
+                words[current].classList.add('is-visible');
+            }, 2500);
+        })();
 
         document.getElementById('email-form').addEventListener('submit', e => {
             e.preventDefault();
