@@ -332,7 +332,7 @@ section {
 
 .btn-primary-wrap .btn-primary {
     background: transparent;
-    padding: 0.9rem 2.4rem;
+    padding: 0.5rem 2rem;
     border-radius: 58px;
     font-weight: 400;
     letter-spacing: 0.02em;
@@ -354,7 +354,7 @@ section {
     letter-spacing: 0.25em;
     text-transform: uppercase;
     color: var(--text-light);
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
     opacity: 0;
     animation: fadeUp 1s ease 0.2s forwards;
 }
@@ -395,7 +395,7 @@ section {
     max-width: 520px;
     line-height: 1.4;
     letter-spacing: -0.015em;
-    margin-bottom: clamp(1.5rem, 4vw, 3rem);
+    margin-bottom: clamp(1.6rem, 6vw, 3.2rem);
     padding: 0 0.5rem;
     opacity: 0;
     animation: fadeUp 1s ease 0.6s forwards;
@@ -607,7 +607,7 @@ section {
     width: 40px;
     height: 1px;
     background: rgba(0, 0, 0, 0.1);
-    margin: 2.5rem auto 1.5rem;
+    margin: 3.5rem auto 0.8rem;
 }
 
 .join-email-label {
