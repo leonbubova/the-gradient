@@ -747,6 +747,70 @@ footer {
 }
 
 /* ============================================
+   LEGAL PAGES
+   ============================================ */
+.page {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 4rem 2rem 6rem;
+}
+
+.back {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    padding-bottom: 2px;
+    transition: all 0.3s ease;
+}
+
+.back:hover {
+    color: var(--text-dark);
+    border-bottom-color: var(--text-dark);
+}
+
+.page h1 {
+    margin: 2rem 0 2.5rem;
+}
+
+.page h2 {
+    font-style: italic;
+    font-size: 1.3rem;
+    font-weight: 400;
+    margin: 2.5rem 0 0.8rem;
+}
+
+.page p,
+.page li,
+.page address {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-mid);
+    font-style: normal;
+}
+
+.page a {
+    color: var(--text-dark);
+}
+
+.page ul {
+    padding-left: 1.2rem;
+    margin-top: 0.5rem;
+}
+
+.page li {
+    margin-bottom: 0.3rem;
+}
+
+.placeholder {
+    background: var(--butter);
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.85rem;
+}
+
+/* ============================================
    RESPONSIVE
    ============================================ */
 
