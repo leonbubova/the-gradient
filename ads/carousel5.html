@@ -1,0 +1,262 @@
+<html lang="de"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gradient — Instagram Carousels</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: #E8E4DE;
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .page-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            text-align: center;
+            color: #1A1A1A;
+        }
+        .page-title em { font-style: italic; color: #7A7A7A; }
+
+        .carousel-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .carousel-label {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #888;
+        }
+
+        .carousel-label span {
+            font-weight: 400;
+            color: #aaa;
+        }
+
+        .slides {
+            display: flex;
+            gap: 0.6rem;
+            align-items: flex-start;
+        }
+
+        .slide-num {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: #bbb;
+            text-align: center;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.4rem;
+        }
+
+        /* All slides = 1080x1080, preview at 380x380 */
+        .slide {
+            width: 380px;
+            height: 380px;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .divider {
+            width: 100%;
+            max-width: 1200px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #C8C4BE, transparent);
+        }
+
+        /* =============================================
+           CAROUSEL 4 — Light Pastel
+           (matches Image 4 style)
+        ============================================= */
+        .c4 {
+            background:
+                radial-gradient(ellipse at 30% 30%, rgba(228, 200, 240, 0.35) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 70%, rgba(240, 215, 200, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.6) 0%, transparent 60%),
+                #F7F3EE;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2.5rem 2rem;
+        }
+
+        .c4 .headline {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem;
+            line-height: 1.15;
+            color: #1A1A1A;
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .c4 .headline .accent {
+            font-style: italic;
+            background: linear-gradient(135deg, #D46A3A, #C47ADB);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .c4 .body-text {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.82rem;
+            line-height: 1.6;
+            color: #666;
+            max-width: 300px;
+            margin-bottom: 1.5rem;
+        }
+
+        .c4 .gradient-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 2rem;
+            background: linear-gradient(135deg, #E8A87C, #D4A0DB, #A8B8D4);
+            color: #fff;
+            border-radius: 100px;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 8px 30px rgba(200, 160, 220, 0.3);
+        }
+
+        .c4 .gradient-btn svg { width: 16px; height: 16px; }
+
+        .c4 .note {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.6rem;
+            color: #AAA;
+            margin-top: 0.8rem;
+            letter-spacing: 0.02em;
+        }
+
+        .c4 .dots-row {
+            display: flex;
+            gap: 5px;
+            margin-top: 1.5rem;
+            align-items: center;
+        }
+
+        .c4 .dots-row .dot {
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            background: #CCC;
+        }
+        .c4 .dots-row .dot.active {
+            width: 14px;
+            border-radius: 100px;
+            background: linear-gradient(90deg, #C47ADB, #D46A3A);
+        }
+
+        .c4 .footer-brand {
+            position: absolute;
+            bottom: 1.5rem;
+            right: 1.8rem;
+            font-family: 'Instrument Serif', serif;
+            font-style: italic;
+            font-size: 0.7rem;
+            color: #999;
+        }
+
+        /* WhatsApp SVG path (reused) */
+        .wa-path { }
+    </style>
+</head>
+<body>
+
+<h1 class="page-title">The <em>Gradient</em> — Instagram Carousels</h1>
+
+
+<!-- =============================================
+     CAROUSEL 4 — Light Pastel (3 Slides)
+============================================= -->
+<div class="carousel-section">
+    <div class="carousel-label">Carousel 4 <span>— Light Pastel · 3 Slides</span></div>
+    <div class="slides">
+
+        <!-- Slide 1 -->
+        <div>
+            <div class="slide-num">1 / 3</div>
+            <div class="slide c4">
+                <div class="headline">
+                    Dein AI-Stack<br>ist wild.
+                </div>
+                <div class="body-text">
+                    Midjourney für Bilder. Kling für Videos.<br>Elevenlabs für Voice. Suno für Musik.<br>Und keiner um dich rum weiß davon.
+                </div>
+                <div class="dots-row">
+                    <div class="dot active"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                <div class="footer-brand">The Gradient · Köln</div>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div>
+            <div class="slide-num">2 / 3</div>
+            <div class="slide c4">
+                <div class="headline">
+                    Was wenn es<br>einen Ort gäbe<br>für <span class="accent">genau das?</span>
+                </div>
+                <div class="body-text">
+                    Workflows teilen. Tools entdecken.<br>Leute in Köln treffen, die genauso arbeiten wie du.
+                </div>
+                <div class="dots-row">
+                    <div class="dot"></div>
+                    <div class="dot active"></div>
+                    <div class="dot"></div>
+                </div>
+                <div class="footer-brand">The Gradient · Köln</div>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div>
+            <div class="slide-num">3 / 3</div>
+            <div class="slide c4">
+                <div class="headline">
+                    Der beste<br>Zeitpunkt<br>ist <span class="accent">jetzt.</span>
+                </div>
+                <div class="body-text" style="margin-bottom: 1rem;">
+                    The Gradient startet gerade.<br>Sei von Anfang an dabei.
+                </div>
+                <div class="gradient-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
+                    Dabei sein
+                </div>
+                
+                <div class="dots-row">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot active"></div>
+                </div>
+                <div class="footer-brand">The Gradient · Köln</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+</body></html>

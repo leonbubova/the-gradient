@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Gradient — Instagram Carousel 3</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  @font-face {
+    font-family: 'Lora';
+    src: url('../public/fonts/Lora-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Lora';
+    src: url('../public/fonts/Lora-Italic.woff2') format('woff2');
+    font-weight: 400;
+    font-style: italic;
+  }
+  @font-face {
+    font-family: 'Lora';
+    src: url('../public/fonts/Lora-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Lora';
+    src: url('../public/fonts/Lora-BoldItalic.woff2') format('woff2');
+    font-weight: 700;
+    font-style: italic;
+  }
+  @font-face {
+    font-family: 'Outfit';
+    src: url('../public/fonts/Outfit-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Outfit';
+    src: url('../public/fonts/Outfit-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Outfit';
+    src: url('../public/fonts/Outfit-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 40px;
+    font-family: 'Outfit', system-ui, sans-serif;
+  }
+
+  .slide-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .slide-label {
+    color: #555;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .download-btn {
+    background: linear-gradient(135deg, #e87040, #9b5de5);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 100px;
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .download-btn:hover { opacity: 0.85; }
+  .download-btn:disabled { opacity: 0.4; cursor: wait; }
+
+  .download-all-btn {
+    background: linear-gradient(135deg, #e87040, #f0a050, #b868d0, #9b5de5);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    border-radius: 100px;
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 20px rgba(155, 93, 229, 0.3);
+    transition: opacity 0.2s;
+  }
+  .download-all-btn:hover { opacity: 0.85; }
+  .download-all-btn:disabled { opacity: 0.4; cursor: wait; }
+
+  .controls {
+    color: #777;
+    font-size: 14px;
+    text-align: center;
+    max-width: 600px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    padding: 20px;
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+  }
+  .controls strong { color: #e87040; }
+
+  .slide {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  /* ============================================
+     SLIDE 1 — EDITORIAL HOOK
+     Big, bold, full-bleed gradient background
+     ============================================ */
+  .slide-1 {
+    background: linear-gradient(160deg, #1a1018 0%, #1e1225 30%, #1a1a2e 60%, #111 100%);
+  }
+
+  .slide-1 .glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+  }
+
+  .slide-1 .glow-1 {
+    width: 600px;
+    height: 600px;
+    background: #e87040;
+    opacity: 0.15;
+    top: -200px;
+    left: -100px;
+  }
+
+  .slide-1 .glow-2 {
+    width: 500px;
+    height: 500px;
+    background: #9b5de5;
+    opacity: 0.12;
+    bottom: -100px;
+    right: -50px;
+  }
+
+  .slide-1 .content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 80px 90px;
+  }
+
+  .slide-1 .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .slide-1 .logo {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: rgba(253, 248, 244, 0.5);
+  }
+
+  .slide-1 .logo em {
+    font-style: italic;
+    background: linear-gradient(135deg, #e87040, #9b5de5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .slide-1 .pill {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(253, 248, 244, 0.4);
+    border: 1px solid rgba(253, 248, 244, 0.12);
+    padding: 8px 20px;
+    border-radius: 100px;
+  }
+
+  .slide-1 .hero-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .slide-1 h1 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 92px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: #FDF8F4;
+    letter-spacing: -0.02em;
+  }
+
+  .slide-1 h1 .grad {
+    display: inline;
+    background: linear-gradient(135deg, #e87040, #f0a050, #b868d0, #9b5de5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-style: italic;
+  }
+
+  .slide-1 .bottom-line {
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-size: 20px;
+    color: rgba(253, 248, 244, 0.35);
+    letter-spacing: 0.04em;
+  }
+
+  .slide-1 .bottom-line span {
+    color: rgba(253, 248, 244, 0.6);
+  }
+
+  /* ============================================
+     SLIDE 2 — CHECKLIST / IDENTIFIER
+     Cream bg, editorial list
+     ============================================ */
+  .slide-2 {
+    background: #FDF8F4;
+  }
+
+  .slide-2 .side-stripe {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+    background: linear-gradient(180deg, #e87040, #f0a050, #b868d0, #9b5de5);
+  }
+
+  .slide-2 .content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    padding: 90px 90px 90px 110px;
+  }
+
+  .slide-2 .eyebrow {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #e87040;
+    margin-bottom: 48px;
+  }
+
+  .slide-2 h2 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #1A1A1A;
+    margin-bottom: 56px;
+  }
+
+  .slide-2 .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .slide-2 .checklist li {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-size: 26px;
+    color: #4A4A4A;
+    line-height: 1.3;
+  }
+
+  .slide-2 .check {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: white;
+  }
+
+  .slide-2 .check.on {
+    background: linear-gradient(135deg, #e87040, #f0a050);
+  }
+
+  .slide-2 .check.on2 {
+    background: linear-gradient(135deg, #b868d0, #9b5de5);
+  }
+
+  .slide-2 .check.on3 {
+    background: linear-gradient(135deg, #e87040, #9b5de5);
+  }
+
+  .slide-2 .footer-hint {
+    margin-top: 56px;
+    font-family: 'Lora', Georgia, serif;
+    font-size: 22px;
+    font-style: italic;
+    color: #999;
+  }
+
+  /* ============================================
+     SLIDE 3 — WHAT WE'RE NOT
+     Dark, bold contrasts
+     ============================================ */
+  .slide-3 {
+    background: #0f0f0f;
+  }
+
+  .slide-3 .content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding: 100px;
+    text-align: center;
+  }
+
+  .slide-3 .crossed-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 72px;
+  }
+
+  .slide-3 .crossed {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: rgba(253, 248, 244, 0.18);
+    text-decoration: line-through;
+    text-decoration-color: rgba(232, 112, 64, 0.5);
+    text-decoration-thickness: 3px;
+  }
+
+  .slide-3 .divider {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #e87040, #9b5de5);
+    margin: 0 auto 72px;
+    border-radius: 2px;
+  }
+
+  .slide-3 .real {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 64px;
+    font-weight: 700;
+    color: #FDF8F4;
+    line-height: 1.15;
+  }
+
+  .slide-3 .real em {
+    font-style: italic;
+    background: linear-gradient(135deg, #e87040, #f0a050, #b868d0, #9b5de5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .slide-3 .tagline {
+    margin-top: 36px;
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-size: 22px;
+    color: rgba(253, 248, 244, 0.35);
+    letter-spacing: 0.03em;
+  }
+
+  /* ============================================
+     SLIDE 4 — SOCIAL PROOF / VIBES
+     Split layout, warm tones
+     ============================================ */
+  .slide-4 {
+    background: #FDF8F4;
+  }
+
+  .slide-4 .split {
+    display: flex;
+    height: 100%;
+  }
+
+  .slide-4 .left {
+    flex: 1;
+    background: linear-gradient(170deg, #e87040 0%, #f0a050 40%, #b868d0 80%, #9b5de5 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px;
+    position: relative;
+  }
+
+  .slide-4 .left .big-quote {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 200px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.15);
+    line-height: 1;
+    position: absolute;
+    top: 40px;
+    left: 40px;
+  }
+
+  .slide-4 .left .icon-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .slide-4 .left .icon-item {
+    width: 100px;
+    height: 100px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    text-align: center;
+    line-height: 1.2;
+    padding: 8px;
+  }
+
+  .slide-4 .right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 70px;
+  }
+
+  .slide-4 .right .eyebrow {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #9b5de5;
+    margin-bottom: 32px;
+  }
+
+  .slide-4 .right h2 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #1A1A1A;
+    margin-bottom: 32px;
+  }
+
+  .slide-4 .right .desc {
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-size: 22px;
+    line-height: 1.6;
+    color: #7A7A7A;
+    margin-bottom: 40px;
+  }
+
+  .slide-4 .right .stat-row {
+    display: flex;
+    gap: 40px;
+  }
+
+  .slide-4 .right .stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-4 .right .stat-num {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 40px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #e87040, #9b5de5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .slide-4 .right .stat-label {
+    font-size: 15px;
+    color: #999;
+    margin-top: 4px;
+  }
+
+  /* ============================================
+     SLIDE 5 — CTA
+     Full gradient bg, white text
+     ============================================ */
+  .slide-5 {
+    background: linear-gradient(150deg, #e87040 0%, #f0a050 25%, #d06898 50%, #b868d0 75%, #9b5de5 100%);
+    position: relative;
+  }
+
+  .slide-5 .noise {
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 256px 256px;
+  }
+
+  .slide-5 .content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding: 100px;
+    text-align: center;
+  }
+
+  .slide-5 .logo {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 60px;
+  }
+
+  .slide-5 .logo em {
+    font-style: italic;
+    color: white;
+  }
+
+  .slide-5 h2 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: white;
+    margin-bottom: 28px;
+    letter-spacing: -0.01em;
+  }
+
+  .slide-5 .sub {
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-size: 26px;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.5;
+    max-width: 650px;
+    margin-bottom: 56px;
+  }
+
+  .slide-5 .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 48px;
+    border-radius: 100px;
+    background: white;
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: #1A1A1A;
+    text-decoration: none;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  }
+
+  .slide-5 .cta-button svg {
+    width: 28px;
+    height: 28px;
+    fill: #25D366;
+  }
+
+  .slide-5 .footer-text {
+    margin-top: 44px;
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-size: 17px;
+    color: rgba(255, 255, 255, 0.45);
+    letter-spacing: 0.05em;
+  }
+
+  /* ============================================
+     INDICATORS
+     ============================================ */
+  .slide-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+  }
+
+  .slide-indicator .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+  }
+
+  .slide-indicator .dot.active {
+    width: 28px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.7);
+  }
+
+  .slide-indicator-light .dot {
+    background: rgba(0,0,0,0.12);
+  }
+
+  .slide-indicator-light .dot.active {
+    background: linear-gradient(90deg, #e87040, #9b5de5);
+  }
+</style>
+</head>
+<body>
+
+<div class="controls">
+  <strong>Carousel 3 — Editorial Edition</strong><br>
+  Click to download all 5 slides as PNGs, or download individually.
+</div>
+
+<button class="download-all-btn" onclick="downloadAll()">Download All Slides</button>
+
+<!-- ========== SLIDE 1: EDITORIAL HOOK ========== -->
+<div class="slide-wrapper">
+  <p class="slide-label">Slide 1 — Hook</p>
+  <div class="slide slide-1" id="slide-1">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="content">
+      <div class="top-bar">
+        <div class="logo">The <em>Gradient</em></div>
+        <div class="pill">Köln</div>
+      </div>
+      <div class="hero-text">
+        <h1>Niemand versteht,<br>was du<br><span class="grad">eigentlich machst.</span></h1>
+      </div>
+      <div class="bottom-line"><span>Wir schon.</span> — Swipe</div>
+    </div>
+    <div class="slide-indicator">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+  <button class="download-btn" onclick="downloadSlide('slide-1', 'gradient-c3-01-hook.png')">Download Slide 1</button>
+</div>
+
+<!-- ========== SLIDE 2: CHECKLIST / IDENTIFIER ========== -->
+<div class="slide-wrapper">
+  <p class="slide-label">Slide 2 — Identifier</p>
+  <div class="slide slide-2" id="slide-2">
+    <div class="side-stripe"></div>
+    <div class="content">
+      <div class="eyebrow">Kommt dir bekannt vor?</div>
+      <h2>Du bist hier richtig,<br>wenn du...</h2>
+      <ul class="checklist">
+        <li><span class="check on">&#10003;</span>AI-Tools im Alltag nutzt, nicht nur darüber redest</li>
+        <li><span class="check on2">&#10003;</span>Morgens Midjourney öffnest statt Instagram</li>
+        <li><span class="check on3">&#10003;</span>Cursor, Claude oder Runway kennst — und meinst</li>
+        <li><span class="check on">&#10003;</span>Einen Ort suchst für Leute, die genauso ticken</li>
+      </ul>
+      <div class="footer-hint">Dann willkommen zuhause.</div>
+    </div>
+    <div class="slide-indicator slide-indicator-light">
+      <div class="dot"></div>
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+  <button class="download-btn" onclick="downloadSlide('slide-2', 'gradient-c3-02-checklist.png')">Download Slide 2</button>
+</div>
+
+<!-- ========== SLIDE 3: WHAT WE'RE NOT ========== -->
+<div class="slide-wrapper">
+  <p class="slide-label">Slide 3 — Contrast</p>
+  <div class="slide slide-3" id="slide-3">
+    <div class="content">
+      <div class="crossed-list">
+        <div class="crossed">Online-Kurs</div>
+        <div class="crossed">Coaching-Programm</div>
+        <div class="crossed">Noch ein Newsletter</div>
+      </div>
+      <div class="divider"></div>
+      <div class="real">Nur <em>echte Leute,</em><br>echte Gespräche.</div>
+      <div class="tagline">Kein Noise — the good stuff.</div>
+    </div>
+    <div class="slide-indicator">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+  <button class="download-btn" onclick="downloadSlide('slide-3', 'gradient-c3-03-contrast.png')">Download Slide 3</button>
+</div>
+
+<!-- ========== SLIDE 4: WHAT YOU GET ========== -->
+<div class="slide-wrapper">
+  <p class="slide-label">Slide 4 — Value</p>
+  <div class="slide slide-4" id="slide-4">
+    <div class="split">
+      <div class="left">
+        <div class="big-quote">&ldquo;</div>
+        <div class="icon-grid">
+          <div class="icon-item">Claude</div>
+          <div class="icon-item">Mid-<br>journey</div>
+          <div class="icon-item">Runway</div>
+          <div class="icon-item">Cursor</div>
+          <div class="icon-item">Figma</div>
+          <div class="icon-item">Eleven<br>Labs</div>
+          <div class="icon-item">Kling</div>
+          <div class="icon-item">Make</div>
+          <div class="icon-item">Lovable</div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="eyebrow">Was dich erwartet</div>
+        <h2>Inspo, Tools &amp; echte Kontakte.</h2>
+        <div class="desc">
+          Ein WhatsApp-Kanal für Kreative in Köln. Kuratiert, persönlich, direkt aufs Handy.
+        </div>
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat-num">12+</div>
+            <div class="stat-label">AI-Tools im Fokus</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">IRL</div>
+            <div class="stat-label">Coffee Talks (bald)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-indicator slide-indicator-light">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot active"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+  <button class="download-btn" onclick="downloadSlide('slide-4', 'gradient-c3-04-value.png')">Download Slide 4</button>
+</div>
+
+<!-- ========== SLIDE 5: CTA ========== -->
+<div class="slide-wrapper">
+  <p class="slide-label">Slide 5 — CTA</p>
+  <div class="slide slide-5" id="slide-5">
+    <div class="noise"></div>
+    <div class="content">
+      <div class="logo">The <em>Gradient</em></div>
+      <h2>Sei dabei, bevor<br>alle fragen wo<br>du das herhast.</h2>
+      <div class="sub">
+        Kostenloser WhatsApp-Kanal.<br>
+        Broadcast-only. Kein Gruppenchat.
+      </div>
+      <a class="cta-button" href="#">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Jetzt dabei sein
+      </a>
+      <div class="footer-text">Köln · Kreative · AI</div>
+    </div>
+    <div class="slide-indicator">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot active"></div>
+    </div>
+  </div>
+  <button class="download-btn" onclick="downloadSlide('slide-5', 'gradient-c3-05-cta.png')">Download Slide 5</button>
+</div>
+
+<script>
+  async function downloadSlide(id, filename) {
+    const el = document.getElementById(id);
+    const btn = el.parentElement.querySelector('.download-btn');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = 'Rendering...';
+    }
+
+    try {
+      const canvas = await html2canvas(el, {
+        width: 1080,
+        height: 1080,
+        scale: 1,
+        useCORS: true,
+        allowTaint: true,
+        backgroundColor: null,
+        logging: false,
+      });
+
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    } catch (err) {
+      console.error('Export failed:', err);
+      alert('Export failed — check console for details.');
+    }
+
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = `Download Slide ${id.split('-')[1]}`;
+    }
+  }
+
+  async function downloadAll() {
+    const btn = document.querySelector('.download-all-btn');
+    btn.disabled = true;
+    btn.textContent = 'Exporting...';
+
+    const slides = [
+      ['slide-1', 'gradient-c3-01-hook.png'],
+      ['slide-2', 'gradient-c3-02-checklist.png'],
+      ['slide-3', 'gradient-c3-03-contrast.png'],
+      ['slide-4', 'gradient-c3-04-value.png'],
+      ['slide-5', 'gradient-c3-05-cta.png'],
+    ];
+
+    for (const [id, filename] of slides) {
+      await downloadSlide(id, filename);
+      await new Promise(r => setTimeout(r, 500));
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'Download All Slides';
+  }
+</script>
+
+</body>
+</html>
